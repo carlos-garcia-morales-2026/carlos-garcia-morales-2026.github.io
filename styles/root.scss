@@ -1,0 +1,179 @@
+// GOGLE FONTS
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+// RESET CSS
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+    transition: 0.3s all;
+}
+
+//VARAIBLES
+$primary-color: #00B8FC;
+$secundary-color: #002050;
+$terceary-color: #fff;
+$cuartary-color: #FE5679;
+$base-color: #E5ECFB;
+$contrast-color: #fff;
+
+// MAS RESET HTML Y BODY
+html {font-size: 100%; background: $base-color;}
+
+body {font-size: 100%;}
+
+// MENU HEADER
+.container__header {
+    position: sticky; 
+    top: 0; 
+    z-index: 2;
+    background: deepskyblue;
+}
+.header {
+    width: 100%;
+    height: 100px;
+    padding: 0px 40px;
+    background: $contrast-color;
+    border-bottom: 10px solid $cuartary-color;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;   
+
+    &__content__logo {
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        border-radius: 20px;
+    }
+
+    &__links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        &__link {
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 700;
+            color: $secundary-color;
+            text-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+        }
+    }
+
+    &__button {
+        background: $primary-color;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        width: 160px;
+        text-decoration: none;
+        font-size: 22px;
+        font-weight: 600;
+        border-radius: 20px;
+        color: $contrast-color;
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;     
+
+        &:hover {
+            background: $secundary-color;
+        }
+    }
+
+    &__movil {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    
+.header {
+    padding: 0px 20px;
+
+    &__computer {
+        display: none;
+    }
+
+    &__movil {
+        display: flex;
+    }
+
+    &__links {
+        background: $cuartary-color;
+        width: 100%;
+        flex-direction: column;
+        justify-content: space-evenly;
+        position: fixed;
+        top: 100px;
+        left: 0;
+        
+        &__link {
+            color: $contrast-color;
+        }
+
+        &--movil {
+            overflow: hidden;
+            height: 0;
+            transition: 1s all ease-in-out;
+            border-radius: 0px 0px 180px 180px;
+        }
+
+        &--movil--active {
+            height: calc(100% - 100px);
+            border-radius: 0px;
+        }
+    }
+
+    &__button--nav {
+        width: 80px;
+    }
+}
+
+}
+
+// FOOTER
+.footer {
+    background: $secundary-color;
+    color: $contrast-color;
+    margin: 40px auto 0px auto;
+    text-align: center;
+    border-radius: 20px 20px 0px 0px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+
+    &__visitas {
+        color: $contrast-color;
+
+        width: 60%;
+        margin: auto;
+
+        padding: 10px;
+        font-size: 24px;
+        font-weight: 600;
+        text-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    }
+
+    &__autor {
+        color: $contrast-color;
+
+        padding: 10px;
+        font-size: 30px;
+        font-weight: 700;
+        text-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    }
+}
+
+@media (max-width: 500px) {
+    
+.footer {
+    &__visitas {
+        font-size: 20px;
+    }
+
+    &__autor {
+        font-size: 20px;
+        font-weight: 600;
+    }
+}
+
+}
